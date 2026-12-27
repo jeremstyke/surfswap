@@ -171,3 +171,8 @@ a{color:var(--acc2)}
 .credrow{display:flex;gap:8px;flex-wrap:wrap}
 .credrow input{flex:1;min-width:90px;padding:9px 12px;border:1px solid #d9dcea;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
 .warn{color:#a15c00;font-weight:700}
+
+/* 27 déc 2026 : bloc « Available on Android, iPhone and PC » */
+.apps{margin-top:18px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #e3e0ff;max-width:420px}
+.apps-t{margin:0 0 10px;font-weight:700;color:var(--ink)}
+.apps-h{margin:10px 0 0;font-size:14px}

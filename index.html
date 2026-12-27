@@ -7,7 +7,7 @@
 <meta name="description" content="SurfSwap is a free traffic exchange. View other members' sites for 15 seconds, earn credits, and get visits to your own website, offer or blog in return.">
 <link rel="canonical" href="https://surfswap.net/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css?v=13">
+<link rel="stylesheet" href="assets/app.css?v=14">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5b4cf5">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -28,6 +28,11 @@
       <p>SurfSwap is a free traffic exchange. Look at other members' sites for a few seconds, earn credits, and spend them to send real visitors to your own website, offer or blog.</p>
       <div class="loopline"><span>Free to join</span><span id="l-cred">10 credits to start</span><span>No software to install</span><span>No password</span></div>
       <p class="launch" id="l-launch" hidden></p>
+      <div class="apps" id="install">
+        <p class="apps-t">Available on Android, iPhone and PC</p>
+        <button class="btn" type="button" id="inst-btn">Install the app</button>
+        <p class="muted apps-h" id="inst-help" hidden></p>
+      </div>
     </div>
     <div class="card auth" id="join">
       <h2 style="margin-top:0">Join or log in</h2>
@@ -154,7 +159,7 @@
   </div>
 </main>
 
-<footer class="foot"><div class="wrap"><a href="rules.html">Rules and privacy</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="guides/">Guides</a> <a href="rules.html">Rules and privacy</a></div></footer>
 
 <script src="assets/api.js?v=2"></script>
 <script>
@@ -343,5 +348,12 @@
 <script>(function(){try{var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),st=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(ios&&!st&&!localStorage.getItem("ss.pwa"))document.getElementById("pwa-tip").hidden=false}catch(e){}})();</script>
 <script>(function(){try{if(navigator.webdriver||/bot|crawl|spider/i.test(navigator.userAgent))return;var m=location.search.match(/[?&]src=([a-z0-9-]{1,30})/i);if(m)sessionStorage.setItem("ss_src",m[1]);var src=m?m[1]:sessionStorage.getItem("ss_src"),r=document.referrer?(document.referrer.indexOf(location.host)>-1?"interne":document.referrer.split("/")[2]||""):"";var vid=localStorage.getItem("ss_vid");if(!vid){vid=Math.random().toString(36).slice(2,12);localStorage.setItem("ss_vid",vid)}var K="sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe";window.ssHit=function(kind,target){fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/vcs_hits",{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({site:"surfswap",kind:kind,path:location.pathname,ref:((src?"src:"+src+" ":"")+r).slice(0,290),dev:/Mobi|iPhone|Android/i.test(navigator.userAgent)?"mobile":"desktop",vid:vid,target:(target||"").slice(0,290)})}).catch(function(){})};ssHit("view")}catch(e){}})();</script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script>(function(){var ev=null,b=document.getElementById("inst-btn"),h=document.getElementById("inst-help");if(!b)return;var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/android/i.test(ua),st=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+if(st){b.hidden=true;h.hidden=false;h.textContent="You are using the SurfSwap app.";}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;});
+addEventListener("appinstalled",function(){try{window.ssHit&&ssHit("pwa_installee")}catch(x){}h.hidden=false;h.textContent="SurfSwap is installed. Open it from your home screen or desktop.";b.hidden=true;});
+function help(){h.hidden=false;h.innerHTML=ios?(/CriOS|FxiOS|EdgiOS/.test(ua)?"On iPhone, open this page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>.":"On iPhone: tap <b>Share</b> (the square with an arrow), then <b>Add to Home Screen</b>."):and?"On Android: open the browser menu (three dots), then tap <b>Install app</b> or <b>Add to Home screen</b>.":"On PC: in Chrome or Edge, click the install icon at the right of the address bar, or open the menu and choose <b>Install SurfSwap</b>.";}
+b.onclick=function(){if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;});}else help();};
+if(/[?&]install=1/.test(location.search)&&!st){setTimeout(function(){document.getElementById("install").scrollIntoView({block:"center"});if(!ev)help();},600);}})();</script>
 </body>
 </html>
